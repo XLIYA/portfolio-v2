@@ -8,11 +8,11 @@
       name="description"
       content="Ilya Aghaei, front-end developer in Karaj, Iran. Explore React and Next.js projects, work experience and resumes in English and Persian."
     />
-    <meta name="theme-color" content="#080b10" />
+    <meta name="theme-color" content="#100c0d" />
     <meta property="og:title" content="Ilya Aghaei — Front-End Developer" />
     <meta property="og:image" content="assets/ilya-aghaei-2026.png" />
-    <link rel="icon" href="assets/ia.svg" />
-    <link rel="apple-touch-icon" href="assets/ia.png" />
+    <link rel="icon" href="assets/ia.svg?v=red" />
+    <link rel="apple-touch-icon" href="assets/ia.png?v=red" />
     <link
       rel="preload"
       href="assets/space-grotesk.woff2"
@@ -20,7 +20,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=field2" />
+    <link rel="stylesheet" href="style.css?v=ruby2" />
     <noscript
       ><style>
         #mobileMenuButton {
@@ -42,14 +42,17 @@
         }
       </style></noscript
     >
-    <script defer src="script.js?v=field2"></script>
+    <script defer src="script.js?v=ruby2"></script>
   </head>
   <body id="top">
     <a class="skip" href="#projects">Skip to work</a>
+    <div class="halo" aria-hidden="true"></div>
+    <div class="orbit" aria-hidden="true"><span>View ↗</span></div>
     <header>
+      <div class="progress"></div>
       <nav>
         <a class="brand" href="#top"
-          ><img width="38" height="38" src="assets/ia.svg" alt="" />Ilya
+          ><img width="38" height="38" src="assets/ia.svg?v=red" alt="" />Ilya
           Aghaei</a
         >
         <button
@@ -73,9 +76,9 @@
           <h1>Ilya <br />Aghaei<em>.</em></h1>
           <h2>Front-End Developer</h2>
           <p>
-            I build interfaces in React, Next.js and TypeScript. My work ranges
-            from a Persian music player to software used by about 30
-            dealerships.
+            I build interfaces for people finding their next track, planning the
+            week, or tracking a parts order. My tools are React, Next.js and
+            TypeScript.
           </p>
           <div class="actions">
             <a class="primary" href="#projects">Explore work ↓</a
@@ -122,263 +125,470 @@
       </section>
       <section id="projects">
         <div class="heading">
-          <h2>Selected work</h2>
+          <h2>Selected work<em>.</em></h2>
           <div class="stat-num">6</div>
         </div>
-        <div class="grid">
-          <article class="project-card reveal-scale">
-            <a
-              class="cover c0"
-              href="https://rudo.ir/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open RUDO Streaming"
-              ><div aria-hidden="true">
-                <div class="vinyl"></div>
-                <strong>RUDO</strong>
-              </div></a
-            >
-            <div class="label">01　/　Music platform</div>
-            <h3>RUDO Streaming</h3>
-            <p>
-              I built the player, library and backend services for a Persian
-              music platform. Listeners can discover tracks through mood mixes
-              and shared playlists.
-            </p>
-            <details>
-              <summary>From discovery to playback</summary>
-              <p>
-                A listener can start with a mood or tempo, pick a track from a
-                weekly chart, then save it to their library. I built the player
-                and connected those views to the Express API and PostgreSQL. I
-                also worked on track uploads, community playlists and in-app
-                chat.
-              </p>
-            </details>
-            <small>Next.js · Express · PostgreSQL</small>
-            <div class="actions">
+        <div class="collection">
+          <div class="stage"></div>
+          <div class="stories">
+            <article class="project-card reveal-scale">
               <a
+                class="cover c0"
                 href="https://rudo.ir/"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Live site ↗</a
-              >
-            </div>
-          </article>
-          <article class="project-card reveal-scale">
-            <a
-              class="cover c1"
-              href="https://rudo-quest.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Rudo Quest"
-              ><div aria-hidden="true">
-                <div class="tasks">
-                  <small>THIS WEEK</small><span>✓　Design review</span
-                  ><span>◯　Ship new release</span>
-                </div>
-              </div></a
-            >
-            <div class="label">02　/　Team productivity</div>
-            <h3>Rudo Quest</h3>
-            <p>
-              I designed and built a shared workspace where teams assign tasks,
-              see who owns each project and plan the week together.
-            </p>
-            <details>
-              <summary>Planning a week together</summary>
+                aria-label="Open RUDO Streaming"
+                ><div class="scene" aria-hidden="true">
+                  <svg
+                    class="record"
+                    viewBox="-100 -100 200 200"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="vinyl" x2="1" y2="1">
+                        <stop stop-color="#151313" />
+                        <stop offset=".25" stop-color="#484441" />
+                        <stop offset=".43" stop-color="#0e0c0c" />
+                        <stop offset=".73" stop-color="#252020" />
+                        <stop offset="1" stop-color="#0c0b0b" />
+                      </linearGradient>
+                    </defs>
+                    <circle r="100" fill="url(#vinyl)" />
+                    <g
+                      stroke="#fff"
+                      stroke-opacity=".14"
+                      stroke-width=".45"
+                      fill="none"
+                    >
+                      <circle r="34" />
+                      <circle r="37" />
+                      <circle r="40" />
+                      <circle r="43" />
+                      <circle r="46" />
+                      <circle r="49" />
+                      <circle r="52" />
+                      <circle r="55" />
+                      <circle r="58" />
+                      <circle r="61" />
+                      <circle r="64" />
+                      <circle r="67" />
+                      <circle r="70" />
+                      <circle r="73" />
+                      <circle r="76" />
+                      <circle r="79" />
+                      <circle r="82" />
+                      <circle r="85" />
+                      <circle r="88" />
+                      <circle r="91" />
+                      <circle r="94" />
+                      <circle r="97" />
+                    </g>
+                    <circle r="31" fill="#c4242a" />
+                    <circle r="27" fill="#ffdec6" />
+                    <circle r="2" fill="#050505" />
+                  </svg>
+                  <div class="sleeve">
+                    <b>33⅓ RPM</b>
+                    <div class="grooves">
+                      <i style="--i: 0"></i><i style="--i: 1"></i
+                      ><i style="--i: 2"></i><i style="--i: 3"></i
+                      ><i style="--i: 4"></i><i style="--i: 5"></i
+                      ><i style="--i: 6"></i><i style="--i: 7"></i
+                      ><i style="--i: 8"></i><i style="--i: 9"></i
+                      ><i style="--i: 10"></i><i style="--i: 11"></i
+                      ><i style="--i: 12"></i><i style="--i: 13"></i>
+                    </div>
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src="assets/rudo.webp"
+                      alt=""
+                    />
+                  </div>
+                  <div class="player">
+                    <span>▶　 Mood mix</span>
+                    <div>
+                      <i style="--i: 0"></i><i style="--i: 1"></i
+                      ><i style="--i: 2"></i><i style="--i: 3"></i
+                      ><i style="--i: 4"></i><i style="--i: 5"></i
+                      ><i style="--i: 6"></i><i style="--i: 7"></i
+                      ><i style="--i: 8"></i><i style="--i: 9"></i
+                      ><i style="--i: 10"></i><i style="--i: 11"></i
+                      ><i style="--i: 12"></i><i style="--i: 13"></i
+                      ><i style="--i: 14"></i><i style="--i: 15"></i
+                      ><i style="--i: 16"></i><i style="--i: 17"></i
+                      ><i style="--i: 18"></i><i style="--i: 19"></i>
+                    </div>
+                  </div></div
+              ></a>
+              <div class="label">01　/　Music platform</div>
+              <h3>RUDO Streaming</h3>
               <p>
-                I designed two views of the same workload. Today shows what
-                needs attention now. The weekly view puts those tasks alongside
-                the rest of the team’s assignments. I built sign-in and the
-                shared project data layer, then made the app installable as a
-                PWA.
+                I built the player, library and backend services for a Persian
+                music platform. Listeners can discover tracks through mood mixes
+                and shared playlists.
               </p>
-            </details>
-            <small
-              >Next.js Route Handlers · Supabase · Drizzle · Sentry ·
-              Playwright</small
-            >
-            <div class="actions">
+              <details>
+                <summary>From discovery to playback</summary>
+                <p>
+                  A listener can start with a mood or tempo, pick a track from a
+                  weekly chart, then save it to their library. I built the
+                  player and connected those views to the Express API and
+                  PostgreSQL. I also worked on track uploads, community
+                  playlists and in-app chat.
+                </p>
+              </details>
+              <small>Next.js · Express · PostgreSQL</small>
+              <div class="actions">
+                <a
+                  href="https://rudo.ir/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit project ↗</a
+                >
+              </div>
+            </article>
+            <article class="project-card reveal-scale">
               <a
+                class="cover c1"
                 href="https://rudo-quest.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Live site ↗</a
-              ><a
-                href="https://github.com/XLIYA/Rudo-Quest"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Source ↗</a
+                aria-label="Open Rudo Quest"
+                ><div class="scene" aria-hidden="true">
+                  <div class="sun"></div>
+                  <div class="hills"></div>
+                  <div class="planner">
+                    <div>
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        src="assets/quest.webp"
+                        alt=""
+                      />Rudo Quest
+                    </div>
+                    <b>Today</b><span>✓　Review the designs</span
+                    ><span>✓　Test on mobile</span
+                    ><span>○　Ship the release</span>
+                  </div>
+                  <b class="reward">✦ +25 XP</b>
+                </div></a
               >
-            </div>
-          </article>
-          <article class="project-card reveal-scale">
-            <a
-              class="cover c2"
-              href="https://asman-web.ir/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Asman"
-              ><div aria-hidden="true">
-                <strong>Asman</strong>
-                <div class="bars"></div></div
-            ></a>
-            <div class="label">03　/　Dealership software</div>
-            <h3>Asman</h3>
-            <p>
-              At MRB Group, I worked on parts tracking, customer follow-up,
-              internal evaluations and scheduling for a platform used by about
-              30 dealerships.
-            </p>
-            <details>
-              <summary>Following a parts order</summary>
+              <div class="label">02　/　Team productivity</div>
+              <h3>Rudo Quest</h3>
               <p>
-                A dealership employee can search for an order, filter by status
-                and open the details. I built those screens and their loading,
-                empty and error states. The same kind of table and form work
-                carried over to appointment scheduling and customer follow-up.
+                I designed and built a shared workspace where teams assign
+                tasks, see who owns each project and plan the week together.
               </p>
-            </details>
-            <small>React · TypeScript · TanStack Query · REST</small>
-            <div class="actions">
+              <details>
+                <summary>Planning a week together</summary>
+                <p>
+                  I designed two views of the same workload. Today shows what
+                  needs attention now. The weekly view puts those tasks
+                  alongside the rest of the team’s assignments. I built sign-in
+                  and the shared project data layer, then made the app
+                  installable as a PWA.
+                </p>
+              </details>
+              <small
+                >Next.js Route Handlers · Supabase · Drizzle · Sentry ·
+                Playwright</small
+              >
+              <div class="actions">
+                <a
+                  href="https://rudo-quest.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit project ↗</a
+                ><a
+                  href="https://github.com/XLIYA/Rudo-Quest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub ↗</a
+                >
+              </div>
+            </article>
+            <article class="project-card reveal-scale">
               <a
+                class="cover c2"
                 href="https://asman-web.ir/"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Live site ↗</a
+                aria-label="Open Asman"
+                ><div class="scene" aria-hidden="true">
+                  <div class="blueprint"></div>
+                  <svg
+                    viewBox="-125 -125 250 250"
+                    class="gear"
+                    fill="none"
+                    stroke="currentColor"
+                  >
+                    <polygon
+                      points="93.0,0.0 107.6,9.4 106.4,18.8 89.8,24.1 87.4,31.8 97.9,45.6 93.5,54.0 76.2,53.3 71.2,59.8 76.4,76.4 69.4,82.7 53.3,76.2 46.5,80.5 45.6,97.9 36.9,101.5 24.1,89.8 16.1,91.6 9.4,107.6 0.0,108.0 -8.1,92.6 -16.1,91.6 -28.0,104.3 -36.9,101.5 -39.3,84.3 -46.5,80.5 -61.9,88.5 -69.4,82.7 -65.8,65.8 -71.2,59.8 -88.5,61.9 -93.5,54.0 -84.3,39.3 -87.4,31.8 -104.3,28.0 -106.4,18.8 -92.6,8.1 -93.0,0.0 -107.6,-9.4 -106.4,-18.8 -89.8,-24.1 -87.4,-31.8 -97.9,-45.6 -93.5,-54.0 -76.2,-53.3 -71.2,-59.8 -76.4,-76.4 -69.4,-82.7 -53.3,-76.2 -46.5,-80.5 -45.6,-97.9 -36.9,-101.5 -24.1,-89.8 -16.1,-91.6 -9.4,-107.6 -0.0,-108.0 8.1,-92.6 16.1,-91.6 28.0,-104.3 36.9,-101.5 39.3,-84.3 46.5,-80.5 61.9,-88.5 69.4,-82.7 65.8,-65.8 71.2,-59.8 88.5,-61.9 93.5,-54.0 84.3,-39.3 87.4,-31.8 104.3,-28.0 106.4,-18.8 92.6,-8.1"
+                    />
+                    <circle r="87" />
+                    <circle r="81" />
+                    <circle r="39" />
+                    <circle r="30" />
+                    <circle r="14" cy="-60" transform="rotate(0)" />
+                    <circle r="14" cy="-60" transform="rotate(60)" />
+                    <circle r="14" cy="-60" transform="rotate(120)" />
+                    <circle r="14" cy="-60" transform="rotate(180)" />
+                    <circle r="14" cy="-60" transform="rotate(240)" />
+                    <circle r="14" cy="-60" transform="rotate(300)" />
+                  </svg>
+                  <div class="order">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src="assets/asman.webp"
+                      alt=""
+                    /><b>Parts tracking</b><span>Order #2048</span>
+                    <div class="track"></div>
+                    <span>In transit　 →　 Dealership</span>
+                  </div>
+                </div></a
               >
-            </div>
-          </article>
-          <article class="project-card reveal-scale">
-            <a
-              class="cover c3"
-              href="https://watch-store-nu-ten.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Watch Store"
-              ><div aria-hidden="true"><div class="watch"></div></div
-            ></a>
-            <div class="label">04　/　RTL commerce</div>
-            <h3>Watch Store</h3>
-            <p>
-              I built a Persian watch store with side-by-side comparisons, a
-              sample wrist preview, a cart, simulated checkout and an admin
-              dashboard.
-            </p>
-            <details>
-              <summary>Choosing a watch</summary>
+              <div class="label">03　/　Dealership software</div>
+              <h3>Asman</h3>
               <p>
-                The finder starts with style and budget. Shoppers can compare
-                three watches side by side or switch between models on a sample
-                wrist without using a camera. I also built the right-to-left
-                shopping flow, a simulated checkout and the store admin
-                dashboard.
+                At MRB Group, I worked on parts tracking, customer follow-up,
+                internal evaluations and scheduling for a platform used by about
+                30 dealerships.
               </p>
-            </details>
-            <small>Next.js · TypeScript · PostgreSQL</small>
-            <div class="actions">
+              <details>
+                <summary>Following a parts order</summary>
+                <p>
+                  A dealership employee can search for an order, filter by
+                  status and open the details. I built those screens and their
+                  loading, empty and error states. The same kind of table and
+                  form work carried over to appointment scheduling and customer
+                  follow-up.
+                </p>
+              </details>
+              <small>React · TypeScript · TanStack Query · REST</small>
+              <div class="actions">
+                <a
+                  href="https://asman-web.ir/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit project ↗</a
+                >
+              </div>
+            </article>
+            <article class="project-card reveal-scale">
               <a
+                class="cover c3"
                 href="https://watch-store-nu-ten.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Live site ↗</a
-              ><a
-                href="https://github.com/XLIYA/watch-store"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Source ↗</a
+                aria-label="Open Watch Store"
+                ><div class="scene" aria-hidden="true">
+                  <div class="watchface">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src="assets/chrono.webp"
+                      alt=""
+                    />
+                  </div>
+                  <div class="watchtype">Watch<br />Store</div>
+                  <span class="edition">CHRONOGRAPH　 /　 01</span>
+                </div></a
               >
-            </div>
-          </article>
-          <article class="project-card reveal-scale">
-            <a
-              class="cover c4"
-              href="https://indigo-accessories.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Indigo Accessories"
-              ><div aria-hidden="true"><strong>Indigo</strong></div></a
-            >
-            <div class="label">05　/　Online storefront</div>
-            <h3>Indigo Accessories</h3>
-            <p>
-              I built the storefront, APIs and database integration for an
-              accessories shop with mood-based collections, favorites and
-              customer reviews.
-            </p>
-            <details>
-              <summary>From collection to review</summary>
+              <div class="label">04　/　RTL commerce</div>
+              <h3>Watch Store</h3>
               <p>
-                I organized the catalog by mood so visitors could browse without
-                knowing an item’s name. I connected search, product pages, saved
-                items and customer profiles to the back end, including ratings
-                and written reviews.
+                I built a Persian watch store with side-by-side comparisons, a
+                sample wrist preview, a cart, simulated checkout and an admin
+                dashboard.
               </p>
-            </details>
-            <small>Next.js Route Handlers · Supabase · Vitest</small>
-            <div class="actions">
+              <details>
+                <summary>Choosing a watch</summary>
+                <p>
+                  The finder starts with style and budget. Shoppers can compare
+                  three watches side by side or switch between models on a
+                  sample wrist without using a camera. I also built the
+                  right-to-left shopping flow, a simulated checkout and the
+                  store admin dashboard.
+                </p>
+              </details>
+              <small>Next.js · TypeScript · PostgreSQL</small>
+              <div class="actions">
+                <a
+                  href="https://watch-store-nu-ten.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit project ↗</a
+                ><a
+                  href="https://github.com/XLIYA/watch-store"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub ↗</a
+                >
+              </div>
+            </article>
+            <article class="project-card reveal-scale">
               <a
+                class="cover c4"
                 href="https://indigo-accessories.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Live site ↗</a
-              ><a
-                href="https://github.com/XLIYA/indigo-accessories"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Source ↗</a
+                aria-label="Open Indigo Accessories"
+                ><div class="scene" aria-hidden="true">
+                  <div class="model">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src="assets/orbit.webp"
+                      alt=""
+                    />
+                  </div>
+                  <div class="jewel">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src="assets/pendant.webp"
+                      alt=""
+                    />
+                  </div>
+                  <div class="indigo">Indigo</div>
+                  <span class="edition">THE LUNAR COLLECTION</span>
+                </div></a
               >
-            </div>
-          </article>
-          <article class="project-card reveal-scale">
-            <a
-              class="cover c5"
-              href="https://asiakhodro9117.ir/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Asia Khodro"
-              ><div aria-hidden="true"><strong>ASIA KHODRO</strong></div></a
-            >
-            <div class="label">06　/　Vehicle deposits</div>
-            <h3>Asia Khodro</h3>
-            <p>
-              I was the sole front-end developer on this MRB Group portal. I
-              split the deposit process into steps and validated customer
-              details before submission.
-            </p>
-            <details>
-              <summary>Breaking up the deposit form</summary>
+              <div class="label">05　/　Online storefront</div>
+              <h3>Indigo Accessories</h3>
               <p>
-                I built the front end for MRB Group’s vehicle deposit portal. I
-                split the submission into smaller steps, grouped related fields
-                together and used React Hook Form and Zod to flag invalid
-                entries before the customer continued.
+                I built the storefront, APIs and database integration for an
+                accessories shop with mood-based collections, favorites and
+                customer reviews.
               </p>
-            </details>
-            <small>React · TypeScript · React Hook Form · Zod</small>
-            <div class="actions">
+              <details>
+                <summary>From collection to review</summary>
+                <p>
+                  I organized the catalog by mood so visitors could browse
+                  without knowing an item’s name. I connected search, product
+                  pages, saved items and customer profiles to the back end,
+                  including ratings and written reviews.
+                </p>
+              </details>
+              <small>Next.js Route Handlers · Supabase · Vitest</small>
+              <div class="actions">
+                <a
+                  href="https://indigo-accessories.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit project ↗</a
+                ><a
+                  href="https://github.com/XLIYA/indigo-accessories"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub ↗</a
+                >
+              </div>
+            </article>
+            <article class="project-card reveal-scale">
               <a
+                class="cover c5"
                 href="https://asiakhodro9117.ir/"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Live site ↗</a
+                aria-label="Open Asia Khodro"
+                ><div class="scene" aria-hidden="true">
+                  <div class="speed"></div>
+                  <div class="motors">ASIA<br />KHODRO</div>
+                  <svg
+                    class="car"
+                    viewBox="0 0 640 200"
+                    stroke="#fff1df"
+                    stroke-width="3"
+                    fill="#240e13"
+                  >
+                    <path
+                      d="M30 154 16 132 22 86 122 67 Q210 8 301 19 Q347 19 451 78 Q588 91 615 121 L627 154H30Z"
+                    />
+                    <path
+                      d="M155 69Q208 29 288 30L314 73ZM305 31Q341 31 420 75L331 73Z"
+                      fill="#cf2331"
+                    />
+                    <path
+                      d="M20 99L79 105 53 115 18 111M200 141L411 143 458 107M511 99L603 118 611 129 555 119ZM315 83L318 139"
+                      fill="none"
+                    />
+                    <g stroke-width="7">
+                      <circle cx="134" cy="148" r="44" />
+                      <circle cx="512" cy="148" r="44" />
+                    </g>
+                    <g stroke-dasharray="3 5" stroke-width="16">
+                      <circle cx="134" cy="148" r="21" />
+                      <circle cx="512" cy="148" r="21" />
+                    </g></svg
+                  ><span class="edition">VEHICLE DEPOSITS　 /　 MRB</span>
+                </div></a
               >
-            </div>
-          </article>
+              <div class="label">06　/　Vehicle deposits</div>
+              <h3>Asia Khodro</h3>
+              <p>
+                I was the sole front-end developer on this MRB Group portal. I
+                split the deposit process into steps and validated customer
+                details before submission.
+              </p>
+              <details>
+                <summary>Breaking up the deposit form</summary>
+                <p>
+                  I built the front end for MRB Group’s vehicle deposit portal.
+                  I split the submission into smaller steps, grouped related
+                  fields together and used React Hook Form and Zod to flag
+                  invalid entries before the customer continued.
+                </p>
+              </details>
+              <small>React · TypeScript · React Hook Form · Zod</small>
+              <div class="actions">
+                <a
+                  href="https://asiakhodro9117.ir/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Visit project ↗</a
+                >
+              </div>
+            </article>
+          </div>
         </div>
       </section>
       <section id="about" class="split">
         <div>
-          <h2>About me</h2>
+          <h2>About me<em>.</em></h2>
           <p class="location">
             Karaj, Iran <span lang="fa" dir="rtl">کرج، ایران</span>
           </p>
+          <svg class="ridge" viewBox="0 0 400 180" aria-hidden="true">
+            <defs>
+              <path
+                id="ridge"
+                d="M0 123 46 95 59 99 100 62 126 78 173 35 196 48 212 38 257 98 304 66 326 87 349 81 400 123"
+              />
+            </defs>
+            <circle r="30" cx="265" cy="45" />
+            <use href="#ridge" y="0" opacity="1.0" />
+            <use href="#ridge" y="4" opacity="0.935" />
+            <use href="#ridge" y="8" opacity="0.87" />
+            <use href="#ridge" y="12" opacity="0.805" />
+            <use href="#ridge" y="16" opacity="0.74" />
+            <use href="#ridge" y="20" opacity="0.675" />
+            <use href="#ridge" y="24" opacity="0.61" />
+            <use href="#ridge" y="28" opacity="0.545" />
+            <use href="#ridge" y="32" opacity="0.48" />
+            <use href="#ridge" y="36" opacity="0.415" />
+            <use href="#ridge" y="40" opacity="0.35" />
+            <use href="#ridge" y="44" opacity="0.285" />
+            <use href="#ridge" y="48" opacity="0.22" />
+            <use href="#ridge" y="52" opacity="0.155" />
+          </svg>
         </div>
         <div>
           <p class="lead">
-            My first year in front-end development was mostly about cars. My
-            side projects took me into music, watches and team planning.
+            My first year in front-end development was mostly about cars. After
+            work, I built a music player.
           </p>
           <p>
             At MRB Group I worked on Asman, a tool for automotive dealerships.
@@ -410,7 +620,7 @@
         </div>
       </section>
       <section id="experience">
-        <h2>Experience</h2>
+        <h2>Experience<em>.</em></h2>
         <div class="row">
           <small>May 2025 – Sep 2026</small>
           <div>
@@ -444,7 +654,7 @@
         </div>
       </section>
       <section id="resume">
-        <h2>Resume</h2>
+        <h2>Resume<em>.</em></h2>
         <div class="row">
           <h3>English resume</h3>
           <div class="actions">
@@ -484,48 +694,56 @@
       </section>
       <section id="contact">
         <div class="label status">Open to front-end roles</div>
+        <h2>Let’s talk<em>.</em></h2>
+        <div class="reach">
+          <a class="mail" href="mailto:xilyag@gmail.com">xilyag@gmail.com ↗</a>
+          <a href="tel:+989101877006">+98 910 187 7006</a>
+        </div>
         <svg
           class="signal"
           aria-hidden="true"
-          viewBox="0 0 500 300"
+          viewBox="0 0 1000 220"
+          preserveAspectRatio="none"
           fill="none"
-          stroke="currentColor"
         >
           <defs>
-            <path
-              id="wave"
-              d="M0 150 C100 150 102 20 203 148 S345 295 392 142 S468 85 500 150"
-            />
+            <linearGradient id="tint">
+              <stop stop-color="#6f0b20" />
+              <stop offset=".26" stop-color="#ef233f" />
+              <stop offset=".5" stop-color="#ff9a89" />
+              <stop offset=".73" stop-color="#ff304c" />
+              <stop offset="1" stop-color="#600217" />
+            </linearGradient>
           </defs>
-          <use href="#wave" y="-36" style="--i: 0" />
-          <use href="#wave" y="-33" style="--i: 1" />
-          <use href="#wave" y="-30" style="--i: 2" />
-          <use href="#wave" y="-27" style="--i: 3" />
-          <use href="#wave" y="-24" style="--i: 4" />
-          <use href="#wave" y="-21" style="--i: 5" />
-          <use href="#wave" y="-18" style="--i: 6" />
-          <use href="#wave" y="-15" style="--i: 7" />
-          <use href="#wave" y="-12" style="--i: 8" />
-          <use href="#wave" y="-9" style="--i: 9" />
-          <use href="#wave" y="-6" style="--i: 10" />
-          <use href="#wave" y="-3" style="--i: 11" />
-          <use href="#wave" y="0" style="--i: 12" />
-          <use href="#wave" y="3" style="--i: 13" />
-          <use href="#wave" y="6" style="--i: 14" />
-          <use href="#wave" y="9" style="--i: 15" />
-          <use href="#wave" y="12" style="--i: 16" />
-          <use href="#wave" y="15" style="--i: 17" />
-          <use href="#wave" y="18" style="--i: 18" />
-          <use href="#wave" y="21" style="--i: 19" />
-          <use href="#wave" y="24" style="--i: 20" />
-          <use href="#wave" y="27" style="--i: 21" />
-          <use href="#wave" y="30" style="--i: 22" />
-          <use href="#wave" y="33" style="--i: 23" />
-          <use href="#wave" y="36" style="--i: 24" />
+          <g stroke="url(#tint)">
+            <path d="M0 110 C230 20 210 195 500 110 S840 10 1000 110" />
+            <path d="M0 110 C230 23 210 190 500 110 S840 17 1000 110" />
+            <path d="M0 110 C230 26 210 185 500 110 S840 24 1000 110" />
+            <path d="M0 110 C230 29 210 180 500 110 S840 31 1000 110" />
+            <path d="M0 110 C230 32 210 175 500 110 S840 38 1000 110" />
+            <path d="M0 110 C230 35 210 170 500 110 S840 45 1000 110" />
+            <path d="M0 110 C230 38 210 165 500 110 S840 52 1000 110" />
+            <path d="M0 110 C230 41 210 160 500 110 S840 59 1000 110" />
+            <path d="M0 110 C230 44 210 155 500 110 S840 66 1000 110" />
+            <path d="M0 110 C230 47 210 150 500 110 S840 73 1000 110" />
+            <path d="M0 110 C230 50 210 145 500 110 S840 80 1000 110" />
+            <path d="M0 110 C230 53 210 140 500 110 S840 87 1000 110" />
+            <path d="M0 110 C230 56 210 135 500 110 S840 94 1000 110" />
+            <path d="M0 110 C230 59 210 130 500 110 S840 101 1000 110" />
+            <path d="M0 110 C230 62 210 125 500 110 S840 108 1000 110" />
+            <path d="M0 110 C230 65 210 120 500 110 S840 115 1000 110" />
+            <path d="M0 110 C230 68 210 115 500 110 S840 122 1000 110" />
+            <path d="M0 110 C230 71 210 110 500 110 S840 129 1000 110" />
+            <path d="M0 110 C230 74 210 105 500 110 S840 136 1000 110" />
+            <path d="M0 110 C230 77 210 100 500 110 S840 143 1000 110" />
+            <path d="M0 110 C230 80 210 95 500 110 S840 150 1000 110" />
+            <path d="M0 110 C230 83 210 90 500 110 S840 157 1000 110" />
+            <path d="M0 110 C230 86 210 85 500 110 S840 164 1000 110" />
+            <path d="M0 110 C230 89 210 80 500 110 S840 171 1000 110" />
+            <path d="M0 110 C230 92 210 75 500 110 S840 178 1000 110" />
+            <path d="M0 110 C230 95 210 70 500 110 S840 185 1000 110" />
+          </g>
         </svg>
-        <h2>Let’s talk</h2>
-        <a class="mail" href="mailto:xilyag@gmail.com">xilyag@gmail.com ↗</a>
-        <p><a href="tel:+989101877006">+98 910 187 7006</a></p>
         <div class="base">
           <a
             href="https://github.com/XLIYA"
