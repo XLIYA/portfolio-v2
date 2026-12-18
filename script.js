@@ -1,161 +1,185 @@
-const cursor = document.getElementById('cursor');
-const cursorRing = document.getElementById('cursorRing');
-const nav = document.getElementById('nav');
-const scrollProgress = document.getElementById('scrollProgress');
-const year = document.getElementById('year');
-const mobileMenuButton = document.getElementById('mobileMenuButton');
-const navContactLink = document.getElementById('navContactLink');
+const menu = document.querySelector("#mobileMenuButton");
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const canUseCustomCursor =
-  window.matchMedia('(pointer: fine) and (hover: hover)').matches && !prefersReducedMotion;
-
-if (year) {
-  year.textContent = new Date().getFullYear();
+function setMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  menu.textContent = open ? "Close" : "Menu";
 }
-
-function setMobileMenu(open) {
-  nav?.classList.toggle('is-open', open);
-  document.body.classList.toggle('is-menu-open', open);
-  mobileMenuButton?.setAttribute('aria-expanded', String(open));
-  mobileMenuButton?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-}
-
-mobileMenuButton?.addEventListener('click', () => {
-  setMobileMenu(mobileMenuButton.getAttribute('aria-expanded') !== 'true');
+menu.onclick = () => setMenu(menu.getAttribute("aria-expanded") !== "true");
+document.addEventListener("click", (event) => {
+  if (event.target !== menu) setMenu(false);
 });
-
-document.querySelectorAll('.nav-links a').forEach((link) => {
-  link.addEventListener('click', () => setMobileMenu(false));
-});
-
-navContactLink?.addEventListener('click', () => setMobileMenu(false));
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    setMobileMenu(false);
-    mobileMenuButton?.focus();
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    menu.focus();
   }
 });
-
-window.addEventListener('resize', () => {
-  if (window.innerWidth > 900) {
-    setMobileMenu(false);
-  }
+const clock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Tehran",
+  hour: "2-digit",
+  minute: "2-digit",
 });
-
-function updateScrollUi() {
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-
-  nav?.classList.toggle('scrolled', window.scrollY > 60);
-
-  if (scrollProgress) {
-    scrollProgress.style.transform = `scaleX(${Math.min(Math.max(progress, 0), 1)})`;
-  }
+function tick() {
+  document.querySelector("time").textContent = clock.format(new Date());
 }
+tick();
+setInterval(tick, 15000);
 
-window.addEventListener('scroll', updateScrollUi, { passive: true });
-window.addEventListener('resize', updateScrollUi);
-updateScrollUi();
-
-if (canUseCustomCursor) {
-  let mouseX = 0;
-  let mouseY = 0;
-  let ringX = 0;
-  let ringY = 0;
-
-  document.addEventListener('mousemove', (event) => {
-    mouseX = event.clientX;
-    mouseY = event.clientY;
-
-    if (cursor) {
-      cursor.style.left = `${mouseX}px`;
-      cursor.style.top = `${mouseY}px`;
+const reveal = new IntersectionObserver((entries) => {
+  for (const entry of entries)
+    if (entry.isIntersecting) {
+      entry.target.classList.add("enter");
+      reveal.unobserve(entry.target);
     }
-  });
+});
+document
+  .querySelectorAll("article,.row,#about dl,#contact,section:not(.hero) h2")
+  .forEach((el) => reveal.observe(el));
 
-  function animateRing() {
-    ringX += (mouseX - ringX) * 0.12;
-    ringY += (mouseY - ringY) * 0.12;
-
-    if (cursorRing) {
-      cursorRing.style.left = `${ringX}px`;
-      cursorRing.style.top = `${ringY}px`;
-    }
-
-    requestAnimationFrame(animateRing);
+const canvas = document.querySelector("canvas");
+const portrait = document.querySelector("figure");
+const ctx = canvas.getContext("2d");
+const shape = document.querySelector("#shape");
+const motion = document.querySelector("#motion");
+document.querySelector(".controls").hidden = false;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const { sin, cos, PI } = Math;
+const tau = PI * 2;
+// Sample each surface in the same order so each dot has a destination during morphs.
+const modest =
+  matchMedia("(max-width: 850px)").matches ||
+  navigator.connection?.saveData ||
+  navigator.hardwareConcurrency <= 4;
+const rings = modest ? 156 : 246;
+const segments = modest ? 24 : 36;
+const surfaces = [[], [], []];
+for (let i = 0; i < rings; i++) {
+  const u = (tau * i) / rings;
+  for (let j = 0; j < segments; j++) {
+    const v = (tau * j) / segments;
+    const r = 1.65 + 0.72 * cos(3 * u) + 0.49 * cos(v);
+    surfaces[0].push([
+      r * cos(2 * u),
+      r * sin(2 * u),
+      0.92 * sin(3 * u) + 0.49 * sin(v),
+    ]);
+    const lat = ((j + 0.5) * PI) / segments;
+    const radius = 2 + 0.23 * sin(6 * u + lat * 8) * sin(lat);
+    surfaces[1].push([
+      radius * sin(lat) * cos(u),
+      radius * sin(lat) * sin(u),
+      radius * cos(lat),
+    ]);
+    surfaces[2].push([
+      2.35 * cos(u),
+      1.3 * sin(2 * u) + 0.56 * cos(v),
+      1.12 * sin(u) + 0.56 * sin(v),
+    ]);
   }
-
-  animateRing();
-
-  document.querySelectorAll('a, button, .skill-list li').forEach((element) => {
-    element.addEventListener('mouseenter', () => {
-      cursor?.classList.add('hover');
-      cursorRing?.classList.add('hover');
-    });
-
-    element.addEventListener('mouseleave', () => {
-      cursor?.classList.remove('hover');
-      cursorRing?.classList.remove('hover');
-    });
-  });
-} else {
-  cursor?.remove();
-  cursorRing?.remove();
 }
-
-const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-scale');
-
-if ('IntersectionObserver' in window && !prefersReducedMotion) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        const parent = entry.target.parentElement;
-        if (!parent) return;
-
-        const siblings = [...parent.querySelectorAll('.reveal, .reveal-left, .reveal-scale')];
-        const index = siblings.indexOf(entry.target);
-
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, Math.max(index, 0) * 80);
-
-        observer.unobserve(entry.target);
-      });
-    },
-    {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px',
-    }
+let morphFrames = 0;
+const current = surfaces[0].map((point) => point.slice());
+let mode = 0,
+  angle = 0.35,
+  tilt = 0.3,
+  target = 0.3,
+  yaw = 0,
+  pointer = 0;
+let visible = true,
+  paused = reduced.matches,
+  frame,
+  last = 0;
+function draw(now) {
+  if (visible && !paused && now - last < (modest ? 32 : 20)) {
+    frame = requestAnimationFrame(draw);
+    return;
+  }
+  const dt = Math.min(50, now - last);
+  last = now;
+  const w = canvas.width,
+    h = canvas.height;
+  const scale = Math.min(w, h) * 0.17;
+  if (!paused) angle += dt * 0.00028;
+  tilt += (target - tilt) * 0.07;
+  yaw += (pointer - yaw) * 0.07;
+  const a = angle + yaw,
+    b = tilt + 0.24 * sin(angle * 2);
+  const ca = cos(a),
+    sa = sin(a),
+    cb = cos(b),
+    sb = sin(b);
+  if (!paused)
+    portrait.style.setProperty("--tilt", (yaw * 5).toFixed(2) + "deg");
+  ctx.clearRect(0, 0, w, h);
+  ctx.globalCompositeOperation = "lighter";
+  for (let i = 0; i < current.length; i++) {
+    const p = current[i],
+      end = surfaces[mode][i];
+    if (morphFrames)
+      for (let k = 0; k < 3; k++) p[k] += (end[k] - p[k]) * (paused ? 1 : 0.08);
+    const [x, y, z] = p;
+    const X = x * ca - y * sa,
+      Y = x * sa + y * ca;
+    const depth = (Y * sb + z * cb + 3) / 6;
+    const size = scale * (0.007 + 0.013 * depth) * (modest ? 1.4 : 1);
+    ctx.globalAlpha = 0.3 + 0.69 * depth ** 2;
+    ctx.fillStyle =
+      depth > 0.61 ? "#87ffcf" : depth > 0.44 ? "#3ce9da" : "#637bff";
+    ctx.fillRect(
+      w / 2 + scale * X,
+      h * 0.47 + scale * (Y * cb - z * sb),
+      size,
+      size,
+    );
+  }
+  if (morphFrames) morphFrames--;
+  if (visible && !paused) frame = requestAnimationFrame(draw);
+}
+function refresh() {
+  cancelAnimationFrame(frame);
+  document.body.classList.toggle("paused", paused);
+  motion.textContent = paused ? "▶" : "Ⅱ";
+  motion.setAttribute(
+    "aria-label",
+    paused ? "Play animation" : "Pause animation",
   );
-
-  revealEls.forEach((element) => observer.observe(element));
-} else {
-  revealEls.forEach((element) => element.classList.add('visible'));
+  last = 0;
+  draw(performance.now());
 }
-
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
-
-if ('IntersectionObserver' in window) {
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        navLinks.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
-        });
-      });
-    },
-    {
-      threshold: 0.35,
-      rootMargin: '-10% 0px -45% 0px',
-    }
-  );
-
-  sections.forEach((section) => sectionObserver.observe(section));
-}
+new ResizeObserver(() => {
+  const dpr = Math.min(devicePixelRatio, modest ? 1.25 : 1.75);
+  canvas.width = canvas.clientWidth * dpr;
+  canvas.height = canvas.clientHeight * dpr;
+  refresh();
+}).observe(canvas);
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  refresh();
+}).observe(canvas);
+canvas.onpointermove = (e) => {
+  pointer = e.offsetX / canvas.clientWidth - 0.5;
+  target = e.offsetY / canvas.clientHeight - 0.2;
+};
+canvas.onpointerleave = () => {
+  pointer = 0;
+  target = 0.3;
+};
+shape.onclick = () => {
+  morphFrames = paused ? 1 : 65;
+  mode = (mode + 1) % 3;
+  shape.textContent = [
+    "01 / 03　 Orbital knot　→",
+    "02 / 03　 Ripple sphere　→",
+    "03 / 03　 Infinity　→",
+  ][mode];
+  refresh();
+};
+motion.onclick = () => {
+  paused = !paused;
+  refresh();
+};
+reduced.onchange = () => {
+  paused = reduced.matches;
+  refresh();
+};
+refresh();
