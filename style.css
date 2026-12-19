@@ -155,14 +155,73 @@ small,
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
-.status:before {
-  content: "";
+.icon {
+  width: 1.12em;
+  height: 1.12em;
+  flex: none;
+  vertical-align: -0.2em;
+  pointer-events: none;
+}
+.scene > .icon {
+  height: auto;
+  aspect-ratio: 1;
+}
+#icon-Circle {
+  fill: var(--circle-fill, none);
+}
+.status,
+#experience .row {
+  --circle-fill: currentColor;
+}
+#icon-Sparkle {
+  fill: currentColor;
+}
+#icon-Settings {
+  stroke-width: 0.2;
+}
+#icon-Car {
+  stroke-width: 0.35;
+  fill: #240e13;
+}
+#icon-Disc3 {
+  stroke-width: 0.25;
+}
+#icon-Disc3 circle:first-child {
+  fill: url(#vinyl);
+}
+#icon-Disc3 circle:last-of-type {
+  fill: #ffdec6;
+  stroke: #bf1b2b;
+  stroke-width: 0.7;
+}
+#icon-Disc3 path {
+  stroke: #fffcf454;
+}
+#mobileMenuButton .icon {
+  margin-right: 5px;
+}
+#mobileMenuButton[aria-expanded="false"] .icon:nth-child(2),
+#mobileMenuButton[aria-expanded="true"] .icon:first-child,
+#motion[data-paused="false"] .icon:last-child,
+#motion[data-paused="true"] .icon:first-child {
+  display: none;
+}
+#motion {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+.controls .icon {
+  font-size: 16px;
+}
+.status .icon {
   display: inline-block;
   width: 8px;
   height: 8px;
   border-radius: 100%;
   margin-right: 12px;
-  background: var(--red);
+  color: var(--red);
   box-shadow: 0 0 14px #ff536099;
   animation: pulse 2s infinite;
 }
@@ -406,9 +465,10 @@ canvas {
   );
 }
 .record {
-  width: 53%;
+  color: #141012;
+  width: 63%;
   aspect-ratio: 1;
-  right: 5%;
+  right: 0;
   top: 50%;
   transform: translate(calc(var(--travel) * 8%), -50%)
     rotate(calc(var(--travel) * 130deg));
@@ -691,10 +751,11 @@ canvas {
   transform: skew(-10deg);
 }
 .car {
-  width: 76%;
-  top: 42%;
-  right: 7%;
-  transform: translateX(calc(var(--travel) * 30%));
+  color: #fff1df;
+  width: 72%;
+  top: 61%;
+  right: 6%;
+  transform: translate(calc(var(--travel) * 25%), -50%) scaleY(0.79);
 }
 
 h3 {
@@ -825,7 +886,7 @@ figure svg {
   animation: rise 0.75s both;
 }
 
-.paused .status:before {
+.paused .status .icon {
   animation-play-state: paused !important;
 }
 @media (max-width: 850px) {
@@ -840,7 +901,9 @@ figure svg {
     height: 32px;
   }
   #mobileMenuButton {
-    display: block;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
     order: 3;
     padding: 10px 0;
   }
@@ -851,6 +914,11 @@ figure svg {
   }
   nav {
     gap: 16px;
+  }
+  @media (max-width: 380px) {
+    nav {
+      gap: 8px;
+    }
   }
   #primaryNavLinks {
     display: none;
@@ -980,13 +1048,12 @@ summary {
 summary::-webkit-details-marker {
   display: none;
 }
-summary:after {
-  content: "+";
-  font: 22px monospace;
+summary .icon {
+  font-size: 20px;
   color: var(--red);
   transition: transform 0.35s;
 }
-details[open] summary:after {
+details[open] summary .icon {
   transform: rotate(135deg);
 }
 summary:hover,
@@ -1081,12 +1148,12 @@ dd {
   .tracking,
   .tracking :is(a, button, summary) {
     cursor:
-      url("assets/spark.svg") 15 15,
+      url("assets/spark.svg?v=lucide1") 15 15,
       auto;
   }
   .tracking :is(a, button, summary) {
     cursor:
-      url("assets/spark.svg") 15 15,
+      url("assets/spark.svg?v=lucide1") 15 15,
       pointer;
   }
   .halo,
@@ -1204,14 +1271,13 @@ nav a[aria-current] {
 #experience .row {
   padding-left: 24px;
 }
-#experience .row:after {
-  content: "";
+#experience .row > .icon {
   position: absolute;
   top: -4px;
   left: 0;
   width: 9px;
   height: 9px;
-  background: var(--red);
+  color: var(--red);
   border-radius: 100%;
 }
 #resume .row h3 {
@@ -1219,13 +1285,9 @@ nav a[aria-current] {
   align-items: center;
   gap: 18px;
 }
-#resume .row h3:before {
-  content: "PDF";
-  font: 12px monospace;
-  color: #fff4ed;
-  background: #b7162e;
-  padding: 12px 6px;
-  clip-path: polygon(0 0, 74% 0, 100% 24%, 100% 100%, 0 100%);
+#resume .row h3 .icon {
+  color: var(--red);
+  font-size: 32px;
 }
 @media (max-width: 850px) {
   .ridge {

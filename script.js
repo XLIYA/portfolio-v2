@@ -2,11 +2,11 @@ const menu = document.querySelector("#mobileMenuButton");
 
 function setMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
-  menu.textContent = open ? "Close" : "Menu";
+  menu.querySelector("span").textContent = open ? "Close" : "Menu";
 }
 menu.onclick = () => setMenu(menu.getAttribute("aria-expanded") !== "true");
 document.addEventListener("click", (event) => {
-  if (event.target !== menu) setMenu(false);
+  if (!menu.contains(event.target)) setMenu(false);
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
@@ -141,7 +141,7 @@ function draw(now) {
 function refresh() {
   cancelAnimationFrame(frame);
   document.body.classList.toggle("paused", paused);
-  motion.textContent = paused ? "▶" : "Ⅱ";
+  motion.dataset.paused = String(paused);
   motion.setAttribute(
     "aria-label",
     paused ? "Play animation" : "Pause animation",
@@ -170,10 +170,10 @@ canvas.onpointerleave = () => {
 shape.onclick = () => {
   morphFrames = paused ? 1 : 65;
   mode = (mode + 1) % 3;
-  shape.textContent = [
-    "01 / 03　 Orbital knot　→",
-    "02 / 03　 Ripple sphere　→",
-    "03 / 03　 Infinity　→",
+  shape.querySelector("span").textContent = [
+    "01 / 03　 Orbital knot",
+    "02 / 03　 Ripple sphere",
+    "03 / 03　 Infinity",
   ][mode];
   refresh();
 };

@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-v2",
+  "private": true,
+  "scripts": {
+    "icons": "node scripts/icons.mjs",
+    "test": "node scripts/icons.mjs --check && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "lucide-react": "1.59.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
